@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khushi Gupta · Poet & Writer</title>
+<meta name="description" content="Personal portfolio of Khushi Gupta — confessional poet, published author & editorial intern. Debut collection Verose. B.A. English Honours, CHRIST (Deemed to be University), Delhi NCR.">
+<meta property="og:title" content="Khushi Gupta · Poet & Writer">
+<meta property="og:description" content="Confessional poet. Published author. Editorial intern. Debut collection Verose showcased at Delhi World Book Fair.">
+<meta property="og:type" content="website">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0d0b09;
+    --paper: #111009;
+    --aged: #2a2418;
+    --rust: #b85c3a;
+    --rust-dim: #8b3a22;
+    --muted: #7a6a58;
+    --light-ink: #c8b89a;
+    --text: #d4c4aa;
+    --soft: #a09080;
+  }
+
+  body { background: var(--paper); color: var(--text); font-family: 'Cormorant Garamond', Georgia, serif; min-height: 100vh; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 3rem; border-bottom: 1px solid var(--aged); background: var(--paper); position: sticky; top: 0; z-index: 100; }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--muted); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--rust); }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; border-bottom: 1px solid var(--aged); }
+  .hero-left { padding: 5rem 3rem 4rem; display: flex; flex-direction: column; justify-content: center; border-right: 1px solid var(--aged); }
+  .hero-issue { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--rust); text-transform: uppercase; margin-bottom: 2.5rem; display: flex; align-items: center; gap: 1rem; }
+  .hero-issue::after { content: ''; height: 1px; width: 60px; background: var(--rust); opacity: 0.5; }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 6vw, 5.5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; color: var(--light-ink); margin-bottom: 0.5rem; }
+  .hero-name em { font-style: italic; color: var(--rust); }
+  .hero-descriptor { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-style: italic; color: var(--soft); margin-top: 1.5rem; margin-bottom: 2.5rem; line-height: 1.5; max-width: 36ch; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 0.75rem; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light-ink); text-decoration: none; padding-bottom: 4px; border-bottom: 1px solid var(--muted); width: fit-content; transition: color 0.2s, border-color 0.2s; }
+  .hero-cta:hover { color: var(--rust); border-color: var(--rust); }
+  .hero-right { background: #0a0806; display: flex; flex-direction: column; justify-content: flex-end; padding: 3rem; position: relative; overflow: hidden; }
+  .hero-pattern { position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.04; background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.4) 39px, rgba(255,255,255,0.4) 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.4) 39px, rgba(255,255,255,0.4) 40px); }
+  .hero-quote { position: relative; z-index: 2; font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic; color: var(--light-ink); line-height: 1.5; max-width: 30ch; margin-bottom: 1.5rem; opacity: 0.85; }
+  .hero-quote-attr { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); position: relative; z-index: 2; }
+
+  .section-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--rust); }
+
+  .about { display: grid; grid-template-columns: 1fr 2fr; border-bottom: 1px solid var(--aged); }
+  .about-left { padding: 4rem 3rem; border-right: 1px solid var(--aged); }
+  .about-right { padding: 4rem 3rem; }
+  .about-title { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 400; line-height: 1.1; margin-bottom: 2rem; color: var(--light-ink); }
+  .about-title em { font-style: italic; color: var(--rust); }
+  .about-body { font-size: 1.15rem; line-height: 1.8; color: var(--soft); max-width: 58ch; margin-bottom: 2rem; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px; border: 1px solid var(--aged); color: var(--muted); }
+  .about-stats { display: flex; flex-direction: column; gap: 2.5rem; padding-top: 1rem; }
+  .stat-item { border-top: 1px solid var(--aged); padding-top: 1.5rem; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 400; color: var(--rust); line-height: 1; margin-bottom: 0.25rem; }
+  .stat-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+  .work { border-bottom: 1px solid var(--aged); }
+  .work-header { padding: 3rem 3rem 2rem; display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid var(--aged); }
+  .work-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 400; color: var(--light-ink); }
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .work-item { padding: 2.5rem; border-right: 1px solid var(--aged); border-bottom: 1px solid var(--aged); transition: background 0.25s; cursor: pointer; position: relative; overflow: hidden; }
+  .work-item:nth-child(3n) { border-right: none; }
+  .work-item:hover { background: rgba(184,92,58,0.06); }
+  .work-item-num { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--rust); letter-spacing: 0.1em; margin-bottom: 1.5rem; opacity: 0.7; }
+  .work-item-genre { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+  .work-item-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 400; font-style: italic; line-height: 1.3; color: var(--light-ink); margin-bottom: 0.5rem; }
+  .work-item-anthology { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rust-dim); margin-bottom: 0.75rem; }
+  .work-item-excerpt { font-size: 0.95rem; color: var(--muted); line-height: 1.7; }
+  .work-item-arrow { position: absolute; bottom: 2rem; right: 2rem; font-size: 1.2rem; color: var(--rust); opacity: 0; transition: opacity 0.2s, transform 0.2s; }
+  .work-item:hover .work-item-arrow { opacity: 1; transform: translate(3px, -3px); }
+  .work-item.upcoming { background: rgba(184,92,58,0.03); border-style: dashed; }
+  .upcoming-badge { display: inline-block; font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--rust-dim); color: var(--rust); margin-bottom: 1rem; opacity: 0.8; }
+
+  .skills { border-bottom: 1px solid var(--aged); display: grid; grid-template-columns: 1fr 1fr; }
+  .skills-left { padding: 4rem 3rem; border-right: 1px solid var(--aged); }
+  .skills-right { padding: 4rem 3rem; }
+  .skills-title { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 400; line-height: 1.1; margin-bottom: 2rem; color: var(--light-ink); }
+  .skills-title em { font-style: italic; color: var(--rust); }
+  .skills-category { margin-bottom: 2.5rem; }
+  .skills-category-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); border-bottom: 1px solid var(--aged); padding-bottom: 0.5rem; margin-bottom: 1rem; }
+  .skills-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skills-list li { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 11px; border: 1px solid var(--aged); color: var(--muted); }
+  .exp-block { margin-bottom: 2.5rem; border-left: 2px solid var(--rust-dim); padding-left: 1.5rem; }
+  .exp-role { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-style: italic; color: var(--light-ink); margin-bottom: 0.25rem; }
+  .exp-org { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); margin-bottom: 0.25rem; }
+  .exp-date { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.75rem; }
+  .exp-body { font-size: 0.95rem; line-height: 1.7; color: var(--soft); }
+
+  .achievements { border-bottom: 1px solid var(--aged); display: grid; grid-template-columns: 2fr 1fr; }
+  .achievements-left { padding: 4rem 3rem; border-right: 1px solid var(--aged); }
+  .achievements-right { padding: 4rem 3rem; background: #0a0806; display: flex; flex-direction: column; justify-content: center; }
+  .achievement-list { margin-top: 2rem; }
+  .achievement-item { padding: 1.5rem 0; border-bottom: 1px solid var(--aged); display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 1.5rem; }
+  .achievement-year { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--rust); padding-top: 4px; }
+  .achievement-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; color: var(--light-ink); margin-bottom: 0.2rem; }
+  .achievement-org { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .achievement-badge { font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; background: rgba(184,92,58,0.1); color: var(--rust); border: 1px solid rgba(184,92,58,0.25); white-space: nowrap; height: fit-content; margin-top: 2px; }
+  .ach-sidebar-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem; }
+  .ach-sidebar-quote { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic; color: var(--light-ink); line-height: 1.4; opacity: 0.85; }
+
+  .contact { display: grid; grid-template-columns: 1fr 1fr; }
+  .contact-left { padding: 5rem 3rem; border-right: 1px solid var(--aged); }
+  .contact-title { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 400; line-height: 1.1; margin-bottom: 1.5rem; color: var(--light-ink); }
+  .contact-title em { font-style: italic; color: var(--rust); }
+  .contact-body { font-size: 1.1rem; color: var(--muted); line-height: 1.8; max-width: 38ch; margin-bottom: 3rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--soft); font-size: 1.05rem; transition: color 0.2s; padding-bottom: 1.2rem; border-bottom: 1px solid var(--aged); }
+  .contact-link:hover { color: var(--rust); }
+  .contact-link-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); min-width: 60px; }
+  .contact-right { padding: 5rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+  .contact-form-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.5rem; margin-top: 1.5rem; }
+  .contact-input { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--aged); padding: 0.5rem 0; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--text); outline: none; transition: border-color 0.2s; }
+  .contact-input:focus { border-color: var(--rust); }
+  .contact-textarea { resize: none; height: 80px; }
+  .submit-btn { margin-top: 2rem; padding: 0.8rem 2.5rem; background: var(--rust-dim); color: var(--light-ink); border: none; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; width: 100%; }
+  .submit-btn:hover { background: var(--rust); }
+
+  footer { padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--aged); }
+  .footer-left { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: var(--muted); }
+  .footer-right { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.9rem; color: var(--muted); }
+
+  @media (max-width: 768px) {
+    .hero, .about, .achievements, .contact, .skills { grid-template-columns: 1fr; }
+    .work-grid { grid-template-columns: 1fr; }
+    .work-item { border-right: none; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero-left, .about-right, .achievements-left, .contact-left, .contact-right, .skills-left, .skills-right { padding: 3rem 1.5rem; }
+    .about-left, .achievements-right { padding: 2.5rem 1.5rem; }
+    .work-header, footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Khushi Gupta · Portfolio</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Works</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#awards">Recognition</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-issue">English Hons · CHRIST (Deemed to be University), Delhi NCR</p>
+    <h1 class="hero-name">Khushi<br><em>Gupta</em></h1>
+    <p class="hero-descriptor">A poet drawn to the darker corridors of feeling — identity, devotion, the quiet violence of loving something that won't fit.</p>
+    <a href="#work" class="hero-cta">Read my work →</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-pattern"></div>
+    <blockquote class="hero-quote">"ask to be diluted, to take less space — so that I become easier to love."</blockquote>
+    <p class="hero-quote-attr">— from Caustic, Khushi Gupta</p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-left">
+    <div class="about-stats">
+      <div class="stat-item">
+        <div class="stat-num">1st</div>
+        <div class="stat-label">Year, B.A. English Hons</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Published Poems</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2</div>
+        <div class="stat-label">World Record Anthologies</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Solo Debut Book</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="section-label">About me</div>
+    <h2 class="about-title">Words at the<br><em>edges</em></h2>
+    <p class="about-body">
+      I'm a first-year English Honours student at CHRIST (Deemed to be University), Delhi NCR — and a published poet who chose words over everything else. I gave up a confirmed seat at Amity Gurgaon because I wanted to be here. I don't regret it.
+    </p>
+    <p class="about-body">
+      My debut poetry collection <em>Verose</em> was published in December 2024 and showcased at the Delhi World Book Fair. My poems appear in six anthologies — two of them World Record registered. I write confessional, spoken-word poetry: narrative, layered, and willing to go where most writing flinches. I live with OCD and RDD, and that shapes the interiority you'll find in my work — questions of identity, the exhaustion of being perceived, devotion tangled with power.
+    </p>
+    <p class="about-body">
+      Outside writing, I'm an editorial intern, an open mic performer, an event coordinator, and someone who was handed the mic at Youth Conclave's open mic at the last moment and ran the whole thing.
+    </p>
+    <div class="about-tags">
+      <span class="tag">Confessional Poetry</span>
+      <span class="tag">Spoken Word</span>
+      <span class="tag">Editorial</span>
+      <span class="tag">Prompt Engineering</span>
+      <span class="tag">Proofreading</span>
+      <span class="tag">Content Writing</span>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="work-header">
+    <div>
+      <div class="section-label">Selected writings</div>
+      <h2 class="work-title">Published Works</h2>
+    </div>
+  </div>
+  <div class="work-grid">
+
+    <div class="work-item">
+      <div class="work-item-num">01</div>
+      <div class="work-item-genre">Poetry · Solo Collection</div>
+      <h3 class="work-item-title">Verose</h3>
+      <div class="work-item-anthology">Writer's Pocket · Dec 2024 · Available on Amazon</div>
+      <p class="work-item-excerpt">A debut collection of narrative, layered poetry on memory, identity, and interiority. Confessional spoken-word practice — the book that began everything. Showcased at the Delhi World Book Fair.</p>
+      <span class="work-item-arrow">↗</span>
+    </div>
+
+    <div class="work-item">
+      <div class="work-item-num">02</div>
+      <div class="work-item-genre">Poetry · Mythology</div>
+      <h3 class="work-item-title">Athena, Goddess of War</h3>
+      <div class="work-item-anthology">Sky is the Limit · BlueCloud Publishers · 2024 · World Record Anthology</div>
+      <p class="work-item-excerpt">A poem inhabiting the goddess at her most morally complex — war not as destruction but as clarity, strategy, and the cost of divine certainty.</p>
+      <span class="work-item-arrow">↗</span>
+    </div>
+
+    <div class="work-item">
+      <div class="work-item-num">03</div>
+      <div class="work-item-genre">Poetry · Gandhi Tribute</div>
+      <h3 class="work-item-title">Nature's Sweetheart</h3>
+      <div class="work-item-anthology">India in Bloom · Blue Star Publication · 2024 · World Record Anthology</div>
+      <p class="work-item-excerpt">A poem about someone mesmerised by a lover's beauty — and their failure to commit. The tenderness that refuses to become loyalty. The only piece here that lives in the light.</p>
+      <span class="work-item-arrow">↗</span>
+    </div>
+
+    <div class="work-item">
+      <div class="work-item-num">04</div>
+      <div class="work-item-genre">Poetry · Navratri — Day 6</div>
+      <h3 class="work-item-title">Phoenix's Blood</h3>
+      <div class="work-item-anthology">Warrior's Wrath · Blue Star Publication · Nov 2024</div>
+      <p class="work-item-excerpt">Written for Katyayani — the warrior goddess of Navratri's sixth day. A poem that reaches into the darker registers of devotion, sacrifice, and what it means to be made for battle.</p>
+      <span class="work-item-arrow">↗</span>
+    </div>
+
+    <div class="work-item">
+      <div class="work-item-num">05</div>
+      <div class="work-item-genre">Poetry · Navratri — Day 3</div>
+      <h3 class="work-item-title">Graveyards and Blackholes</h3>
+      <div class="work-item-anthology">Warrior's Whisper · Blue Star Publication · Nov 2024</div>
+      <p class="work-item-excerpt">Written for Chandraghanta — the moon-crowned goddess who carries the sound of bells as warning. A poem that sits at the intersection of grief, the cosmic, and the sacred.</p>
+      <span class="work-item-arrow">↗</span>
+    </div>
+
+    <div class="work-item upcoming">
+      <span class="upcoming-badge">Unpublished · Recent</span>
+      <div class="work-item-genre">Poetry · Identity</div>
+      <h3 class="work-item-title">Caustic</h3>
+      <div class="work-item-anthology">Work in progress · 2025</div>
+      <p class="work-item-excerpt">A narrator asking to be diluted — to take less space, to be easier to love. And then, at the end, a question: if given the chance, would the lover dilute them? On identity, self-erasure, and the negotiation of being loved.</p>
+      <span class="work-item-arrow">↗</span>
+    </div>
+
+  </div>
+</section>
+
+<section class="skills" id="experience">
+  <div class="skills-left">
+    <div class="section-label">Experience</div>
+    <h2 class="skills-title">Work &<br><em>Training</em></h2>
+
+    <div class="exp-block">
+      <div class="exp-role">Proofreader & Editorial Intern</div>
+      <div class="exp-org">BookPeckers Publishing House & Literary Agency</div>
+      <div class="exp-date">Dec 2025 – Jan 2026 · Ghaziabad, UP</div>
+      <div class="exp-body">Proofread and copy edited manuscripts; delivered developmental editorial notes; conducted thematic research on poverty in literature; drafted social media and marketing copy; co-organised writing competitions INK and ECHO end-to-end.</div>
+    </div>
+
+    <div class="exp-block">
+      <div class="exp-role">Event Coordinator — Open Mic</div>
+      <div class="exp-org">Youth Conclave · CHRIST (Deemed to be University)</div>
+      <div class="exp-date">2024–2025</div>
+      <div class="exp-body">Handed the open mic coordination at the last moment — curated performers, managed scheduling, ran the event end-to-end. Also an active spoken word performer on the same stage.</div>
+    </div>
+
+    <div class="exp-block">
+      <div class="exp-role">Volunteer — Hospitality & Documentation</div>
+      <div class="exp-org">Sunergos Cultural Fest · CHRIST (Deemed to be University)</div>
+      <div class="exp-date">2024–2025</div>
+      <div class="exp-body">Coordinated logistics and team operations for one of the university's largest annual festivals. Two certificates of recognition.</div>
+    </div>
+
+    <div class="exp-block">
+      <div class="exp-role">Active Member — Scripta Cordis</div>
+      <div class="exp-org">Literary Club under ECSA · CHRIST (Deemed to be University)</div>
+      <div class="exp-date">2024–2025</div>
+      <div class="exp-body">Participated in open mics, represented the English department in creative writing at BLOSSOMS (university fest).</div>
+    </div>
+  </div>
+
+  <div class="skills-right">
+    <div class="section-label">Skills</div>
+    <h2 class="skills-title">What I<br><em>bring</em></h2>
+
+    <div class="skills-category">
+      <div class="skills-category-label">Editorial</div>
+      <ul class="skills-list">
+        <li>Proofreading</li>
+        <li>Copy Editing</li>
+        <li>Manuscript Review</li>
+        <li>Developmental Notes</li>
+        <li>Content Editing</li>
+      </ul>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-category-label">Writing</div>
+      <ul class="skills-list">
+        <li>Poetry</li>
+        <li>Spoken Word</li>
+        <li>Creative Writing</li>
+        <li>Marketing Copy</li>
+        <li>Social Media Content</li>
+      </ul>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-category-label">Technical</div>
+      <ul class="skills-list">
+        <li>Prompt Engineering</li>
+        <li>AI Research Tools</li>
+        <li>Microsoft Word</li>
+        <li>Google Docs</li>
+        <li>Canva</li>
+        <li>Grammarly</li>
+      </ul>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-category-label">Languages</div>
+      <ul class="skills-list">
+        <li>English — C1 Advanced (CEFR)</li>
+        <li>Hindi — Native</li>
+      </ul>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-category-label">Certifications</div>
+      <ul class="skills-list">
+        <li>Co-authorship — Blue Star Publication</li>
+        <li>Co-authorship — Writer's Pocket</li>
+        <li>Co-authorship — Thoughts Hymn</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="achievements" id="awards">
+  <div class="achievements-left">
+    <div class="section-label">Recognition</div>
+    <h2 class="about-title">Achievements<br>& <em>Milestones</em></h2>
+    <div class="achievement-list">
+      <div class="achievement-item">
+        <span class="achievement-year">2024</span>
+        <div>
+          <div class="achievement-name">Author of the Week — TLB, The Digital City</div>
+          <div class="achievement-org">Following publication of Verose</div>
+        </div>
+        <span class="achievement-badge">Feature</span>
+      </div>
+      <div class="achievement-item">
+        <span class="achievement-year">2024</span>
+        <div>
+          <div class="achievement-name">World Record Anthology — India in Bloom</div>
+          <div class="achievement-org">Forever Star Book of World Records · Blue Star Publication</div>
+        </div>
+        <span class="achievement-badge">World Record</span>
+      </div>
+      <div class="achievement-item">
+        <span class="achievement-year">2024</span>
+        <div>
+          <div class="achievement-name">World Record Anthology — Sky is the Limit</div>
+          <div class="achievement-org">BlueCloud Publishers</div>
+        </div>
+        <span class="achievement-badge">World Record</span>
+      </div>
+      <div class="achievement-item">
+        <span class="achievement-year">2024</span>
+        <div>
+          <div class="achievement-name">Showcased at Delhi World Book Fair</div>
+          <div class="achievement-org">Debut Collection — Verose · Writer's Pocket</div>
+        </div>
+        <span class="achievement-badge">Publication</span>
+      </div>
+      <div class="achievement-item">
+        <span class="achievement-year">2024</span>
+        <div>
+          <div class="achievement-name">Recognition — Delhi Poetry Slam & India Writing Project</div>
+          <div class="achievement-org">Participation & Recognition Certificates</div>
+        </div>
+        <span class="achievement-badge">Recognition</span>
+      </div>
+      <div class="achievement-item">
+        <span class="achievement-year">2022</span>
+        <div>
+          <div class="achievement-name">Highest scorer in English Literature — Class XII batch</div>
+          <div class="achievement-org">St. Patrick's Junior College, Agra</div>
+        </div>
+        <span class="achievement-badge">Academic</span>
+      </div>
+    </div>
+  </div>
+  <div class="achievements-right">
+    <p class="ach-sidebar-label">On writing</p>
+    <p class="ach-sidebar-quote">"And somewhere between all of this — I remembered why I chose words in the first place."</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <div class="section-label">Get in touch</div>
+    <h2 class="contact-title">Let's<br><em>talk</em></h2>
+    <p class="contact-body">Whether you're looking to collaborate, publish, commission work, or simply discuss literature — I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:kg031961@gmail.com">
+        <span class="contact-link-label">Email</span>
+        kg031961@gmail.com
+      </a>
+      <a class="contact-link" href="tel:+917455030443">
+        <span class="contact-link-label">Phone</span>
+        +91 74550 30443
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/khushi-gupta-a9963b295?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">
+        <span class="contact-link-label">LinkedIn</span>
+        linkedin.com/in/khushi-gupta
+      </a>
+      <a class="contact-link" href="#">
+        <span class="contact-link-label">Location</span>
+        Agra, UP · Delhi NCR
+      </a>
+    </div>
+  </div>
+  <div class="contact-right">
+    <label class="contact-form-label">Your name</label>
+    <input class="contact-input" type="text" placeholder="Name...">
+    <label class="contact-form-label">Email</label>
+    <input class="contact-input" type="email" placeholder="hello@example.com">
+    <label class="contact-form-label">Message</label>
+    <textarea class="contact-input contact-textarea" placeholder="I'd love to..."></textarea>
+    <button class="submit-btn">Send message</button>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-left">© 2025 Khushi Gupta · All Rights Reserved</span>
+  <span class="footer-right">Agra · Delhi NCR · CHRIST (Deemed to be University)</span>
+</footer>
+
+</body>
+</html>
